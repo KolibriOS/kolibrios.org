@@ -1,0 +1,2 @@
+-r requirements.txt
+libsass==0.23.0

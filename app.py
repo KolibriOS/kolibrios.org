@@ -2,7 +2,6 @@ import os
 import datetime
 
 import click
-from sass import compile as compile_sass
 from flask import Flask, redirect, request, url_for, g, Response
 from flask.cli import run_command
 
@@ -18,6 +17,8 @@ locales.ensure_loaded()
 
 # CSS compilation
 if app.debug:
+    from sass import compile as compile_sass  # requirements-dev.txt
+
     css = compile_sass(filename="static/style.scss", output_style="compressed")
     with open("static/style.css", "w", encoding="utf-8") as f:
         f.write(css)

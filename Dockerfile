@@ -1,19 +1,19 @@
-FROM node:18-alpine as sass
+FROM python:3.15-slim AS css
 
-RUN npm install -g sass
+# libsass has no musl wheels: the CSS is compiled here, as in debug mode
 WORKDIR /build
-COPY ./static ./static
-RUN sass ./static:./static \
-    --no-source-map \
-    --style=compressed
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY static/style.scss ./
+RUN pysassc --style compressed style.scss style.css
 
 
-FROM python:3.11-slim
+FROM python:3.15-alpine
 
 WORKDIR /app
 
 COPY . .
-COPY --from=sass /build/static/ ./static/
+COPY --from=css /build/style.css ./static/
 
 RUN pip install --no-cache-dir -r requirements.txt
 
