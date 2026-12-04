@@ -20,6 +20,9 @@ jobs:
 
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v2
+      with:
+        # the runner's cache server is reachable only on this network
+        driver-opts: network=runner
 
     - name: Build and push Docker image
       uses: docker/build-push-action@v4
