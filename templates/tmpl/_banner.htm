@@ -6,7 +6,15 @@
             </td>
             <td valign="top">
                 <h1>{{ _('banner:header') }}</h1>
-                <p>{{ _('banner:text') }}</p>
+                {% if countdown %}
+                {% macro cd(period, cycle) %}
+                    {%- set v = countdown // period % cycle -%}
+                    <span class="cd"><span data-next="{% for n in range(v - 1, v - cycle, -1) %} {{ '%02d' % (n % cycle) }}{% endfor %}" style="animation: cd {{ period * cycle }}s steps({{ cycle }}) -{{ period - 1 - countdown % period }}s infinite">{{ '%02d' % v }}</span></span>
+                {%- endmacro %}
+                <p>{{ _('banner:text', d=cd(86400, countdown // 86400 + 1), h=cd(3600, 24), m=cd(60, 60), s=cd(1, 60)) | safe }}</p>
+                {% else %}
+                <p>{{ _('banner:text' if countdown is none else 'banner:done') }}</p>
+                {% endif %}
                 <a href="{{ _('banner:url') }}">{{ _('banner:url') }}</a>
             </td>
             <td valign="top" width="128">

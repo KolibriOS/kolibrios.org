@@ -20,6 +20,7 @@ $c-primary:        #609A21;
 
 $c-banner:         #F9AB00;
 $c-banner-ink:     #F9AB00AA;
+$c-banner-winter:  #0C85CE;     /* blue from the logo */
 
 $c-link:           #0472D8;
 $c-link-hover:     #0053B9;
@@ -248,8 +249,8 @@ font {
     text-decoration: none;
 
     &:hover {
-        border-color: $c-banner-ink;
-        box-shadow: inset 0 0 0 3px $c-banner-ink;
+        border-color: rgba($c-banner-winter, 0.67);
+        box-shadow: inset 0 0 0 3px rgba($c-banner-winter, 0.67);
     }
 
     table {
@@ -272,7 +273,7 @@ font {
     }
 
     h1 {
-        color: $c-banner;
+        color: $c-banner-winter;
         font-size: 2.5em;
         margin: 0 0 16px;
     }
@@ -287,10 +288,28 @@ font {
         overflow-wrap: anywhere;
         word-break: break-word;
         font-weight: bold;
-        color: $c-banner;
+        color: $c-banner-winter;
         border: none;
     }
 }
+
+/*  BANNER COUNTDOWN: a one-line window scrolls each value through data-next  */
+
+.cd {
+    display: inline-block;
+    height: 1.5em;
+    overflow: hidden;
+    vertical-align: bottom;
+
+    & > span {
+        display: block;
+        width: min-content;
+
+        &::after { content: attr(data-next); }
+    }
+}
+
+@keyframes cd { to { transform: translateY(-100%); } }
 
 h1 {
     font-size: 125%;
@@ -651,6 +670,11 @@ iframe {
     #banner {
         border-color: $c-banner-bd-dark;
         outline-color: $c-body-bg-dark;
+
+        h1,
+        a {
+            color: $c-link-dark;
+        }
     }
 
     a {

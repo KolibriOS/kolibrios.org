@@ -5,7 +5,7 @@ import click
 from flask import Flask, redirect, request, url_for, g, Response
 from flask.cli import run_command
 
-from modules import autobuild, locales, helpers
+from modules import autobuild, configs, locales, helpers
 
 
 # ---------- APP CONFIG ------------------------------------------------------
@@ -59,6 +59,14 @@ def _inject_autobuild_date():
             .replace("{DD}", "%d")
         )
     }
+
+
+@app.context_processor
+def _inject_countdown():
+    if target := configs.get_section("banner").get("countdown"):
+        left = datetime.datetime.fromisoformat(target) - datetime.datetime.now(datetime.UTC)
+        return {"countdown": max(int(left.total_seconds()), 0)}
+    return {"countdown": None}
 
 
 @app.context_processor
